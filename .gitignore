@@ -1,0 +1,35 @@
+# Runtime data
+history/
+*.enc
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Reference clone
+reference_repo/
+
+# IDE / OS
+.idea/
+.vscode/
+Thumbs.db
+desktop.ini
+
+# Build / release
+dist/
+build/
+*.spec
+
+# Large assets
+*.7z
+
+# Generated RAG index (rebuilt from data/rag_corpus/)
+data/rag_index/
+data/wiki_graph/
+data/wiki_ingest_cache/
+
+# Cursor / agent
+.cursor/

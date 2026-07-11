@@ -1,0 +1,48 @@
+# Dental AI — local model configuration (Phase 0)
+# Override any value with environment variables:
+#   DENTAL_AI_CHAT_MODEL, DENTAL_AI_GENERAL_MODEL, DENTAL_AI_IMAGE_MODEL, DENTAL_AI_EMBED_MODEL
+
+chat:
+  # Custom Ollama model created from dental_assistant_ko.modelfile
+  custom: dental_assistant_ko
+  # Base model used when creating the custom model
+  base: llama3.1:8b
+
+general: llama3.1:8b
+
+image: qwen2.5vl:7b
+
+embedding: jhgan/ko-sroberta-multitask
+
+# Re-index required after changing embedding model (delete data/rag_index/ or use Rebuild)
+
+# Ordered fallbacks checked by scripts/verify_environment.py
+fallbacks:
+  chat_base:
+    - llama3.1:8b
+    - llama3:8b
+    - qwen2.5:7b
+    - qwen2.5:3b-instruct-q5_K_M
+  general:
+    - llama3.1:8b
+    - llama3:8b
+    - qwen2.5:7b
+  image:
+    - qwen2.5vl:7b
+    - qwen2.5vl:3b
+    - llava:13b
+    - llama3.2-vision:11b
+    - moondream:latest
+  embedding:
+    - jhgan/ko-sroberta-multitask
+    - dragonkue/BGE-m3-ko
+    - all-MiniLM-L6-v2
+
+# OPG panoramic radiograph engine (DentFound sidecar on Linux/WSL2 + CUDA)
+dentfound:
+  enabled: false
+  endpoint: http://127.0.0.1:8765
+  timeout_sec: 120
+  translate_ko: true
+  auto_aspect_ratio: 1.35
+  default_question: "Describe the findings and impressions of this panoramic radiograph."

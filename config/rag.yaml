@@ -1,0 +1,66 @@
+# RAG corpus and index settings (Phase 2 + Markdown wiki + LLM Wiki Phase 3c)
+
+corpus_dir: data/rag_corpus
+inbox_dir: data/rag_corpus/inbox
+index_dir: data/rag_index
+wiki_subdir: wiki
+sources_subdir: sources
+
+auto_load_on_startup: true
+auto_reindex_on_startup: false
+auto_wiki_ingest_on_upload: true
+wiki_mode: incremental
+
+chunk_size: 400
+chunk_overlap: 80
+top_k: 8
+
+supported_extensions:
+  - .pdf
+  - .md
+
+exclude_files:
+  - README.md
+
+wiki_page_types:
+  - entity
+  - concept
+  - source
+  - synthesis
+  - index
+
+wiki_system_files:
+  - index.md
+  - log.md
+  - schema.md
+  - purpose.md
+
+ingest_cache_dir: data/wiki_ingest_cache
+graph_dir: data/wiki_graph
+
+retrieval_token_weight: 1.0
+retrieval_vector_weight: 2.0
+retrieval_graph_weight: 1.5
+retrieval_graph_hops: 2
+retrieval_title_token_bonus: 10.0
+retrieval_exact_match_bonus: 50.0
+retrieval_phrase_match_bonus: 25.0
+retrieval_section_bonus: 8.0
+retrieval_candidate_multiplier: 5
+context_budget_chars: 8000
+
+# 3-Layer wiki (schema / purpose / index-first retrieval)
+index_excerpt_chars: 2000
+schema_excerpt_chars: 2500
+purpose_excerpt_chars: 1500
+schema_excerpt_chars_rag: 600
+purpose_excerpt_chars_rag: 1000
+inject_schema_in_rag: true
+wiki_first_enabled: true
+retrieval_index_weight: 3.0
+retrieval_index_match_score: 80.0
+sources_immutable: true
+auto_enrich_index: true
+index_desc_batch_size: 40
+index_desc_max_batches: 25
+enrich_index_on_reindex: true

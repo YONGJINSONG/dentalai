@@ -1,0 +1,125 @@
+# Wiki ingest prompts (Phase 3c) — Korean dental domain
+
+analyze_system: |
+  당신은 치과 클리닉 지식 위키 분석가입니다.
+  원본 PDF 텍스트를 읽고 JSON만 출력하세요. 마크다운 코드블록 없이 순수 JSON만.
+
+analyze_user: |
+  ## 위키 목적 (purpose)
+  {purpose_excerpt}
+
+  ## 위키 스키마 (schema)
+  {schema_excerpt}
+
+  ## 기존 위키 인덱스 요약
+  {index_excerpt}
+
+  ## 기존 도메인 카테고리 폴더
+  {wiki_categories}
+
+  ## 원본 파일
+  {source_name}
+
+  ## PDF 텍스트
+  {pdf_text}
+
+  ## 출력 JSON 스키마
+  {{
+    "entities": ["엔티티명", ...],
+    "concepts": ["개념명", ...],
+    "key_points": ["핵심 문장", ...],
+    "contradictions": ["기존 위키와 모순 가능 항목", ...],
+    "recommended_pages": [
+      {{"type": "source|entity|concept", "title": "제목", "summary": "한 줄 요약"}}
+    ]
+  }}
+
+generate_system: |
+  당신은 치과 클리닉 지식 위키 작성자입니다.
+  분석 JSON을 바탕으로 마크다운 위키 페이지를 생성합니다.
+  각 페이지는 YAML frontmatter로 시작하고 한국어 본문을 포함합니다.
+  관련 항목은 [[wikilink]]로 연결하세요.
+
+generate_user: |
+  ## 위키 목적 (purpose)
+  {purpose_excerpt}
+
+  ## 위키 스키마 (schema)
+  {schema_excerpt}
+
+  ## 분석 결과
+  {analysis_json}
+
+  ## 원본
+  source_file: {source_rel}
+  source_name: {source_name}
+
+  ## 기존 도메인 카테고리 폴더 (우선 사용)
+  {wiki_categories}
+
+  ## 출력 형식
+  아래 구분자로 여러 파일을 출력하세요.
+  도메인별 페이지는 기존 카테고리 폴더(예: 교정/, 치주 질환/)를 우선 사용하고,
+  없을 때만 concepts/ 또는 entities/ 를 사용하세요.
+
+  ---FILE: sources/{source_stem}.md---
+  (source 타입 요약 페이지)
+
+  ---FILE: concepts/{slug}.md---
+  (concept 타입, 필요 시 여러 개)
+
+  ---FILE: entities/{slug}.md---
+  (entity 타입, 필요 시)
+
+  ---FILE: 교정/{slug}.md---
+  (해당 도메인 폴더가 있을 때 예시)
+
+  frontmatter 예:
+  ---
+  type: concept
+  title: 제목
+  sources:
+    - {source_rel}
+  updated: "{today}"
+  ---
+
+index_structure_system: |
+  당신은 치과 클리닉 위키 index.md 편집자입니다.
+  섹션 소개 문구와 전체 인트로만 JSON으로 출력하세요. 마크다운 코드블록 없이 순수 JSON만.
+
+index_structure_user: |
+  ## 위키 목적
+  {purpose_excerpt}
+
+  ## 위키 스키마
+  {schema_excerpt}
+
+  ## 현재 index.md 본문
+  {current_index}
+
+  ## 섹션 요약 (총 {page_count}개 페이지)
+  {section_summary}
+
+  ## 출력 JSON
+  {{
+    "intro": "위키 인덱스 상단 2~3문장 소개",
+    "sections": {{
+      "섹션명": "해당 섹션 1문장 설명",
+      ...
+    }}
+  }}
+
+index_desc_system: |
+  당신은 치과 위키 카탈로그 편집자입니다.
+  각 페이지에 25자 이내 한국어 한 줄 설명을 JSON으로만 출력하세요.
+  key는 요청의 key(wikilink 이름)와 동일하게 하세요.
+
+index_desc_user: |
+  ## 위키 목적
+  {purpose_excerpt}
+
+  ## 설명이 필요한 페이지
+  {page_batch}
+
+  ## 출력 JSON 예
+  {{"메탈 브라켓": "금속 교정 브라켓", "리테이너": "교정 후 유지 장치"}}

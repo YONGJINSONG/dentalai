@@ -1,0 +1,4 @@
+# Application settings (Phase 1)
+locale: ko_KR
+
+# UI font stack is defined in dental_ai/core/i18n.py (ui_font_family)

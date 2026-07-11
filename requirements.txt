@@ -1,0 +1,22 @@
+# Dental AI — Python dependencies (Phase 0)
+# Install: pip install -r requirements.txt
+
+PyQt6
+ollama
+faiss-cpu
+numpy
+pandas
+pdfplumber
+requests
+beautifulsoup4
+reportlab
+sentence-transformers
+scikit-learn
+matplotlib
+openpyxl
+lxml
+cryptography
+pyyaml
+networkx>=3.0
+python-louvain>=0.16
+PyQt6-WebEngine>=6.6
